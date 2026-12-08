@@ -21,11 +21,11 @@
             border-top: 5px solid rgba(0,0,0,0.5);
             box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.45);
         }
-        .zone-1 { top: 2800px; background-image: url('bg_forest.jpg'); box-shadow: inset 0 0 0 1000px rgba(0, 40, 0, 0.5); }
-        .zone-2 { top: 2100px; background-image: url('bg_desert.jpg'); box-shadow: inset 0 0 0 1000px rgba(180, 80, 0, 0.3); }
-        .zone-3 { top: 1400px; background-image: url('bg_ice.jpg'); box-shadow: inset 0 0 0 1000px rgba(0, 80, 150, 0.4); }
-        .zone-4 { top: 700px; background-image: url('bg_volcano.jpg'); box-shadow: inset 0 0 0 1000px rgba(100, 0, 0, 0.5); }
-        .zone-5 { top: 0px; height: 850px; background-image: url('bg_mech.jpg'); box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.7); }
+        .zone-1 { top: 2800px; background-image: linear-gradient(#14532d,#22c55e); box-shadow: inset 0 0 0 1000px rgba(0, 40, 0, 0.5); }
+        .zone-2 { top: 2100px; background-image: linear-gradient(#92400e,#f59e0b); box-shadow: inset 0 0 0 1000px rgba(180, 80, 0, 0.3); }
+        .zone-3 { top: 1400px; background-image: linear-gradient(#0c4a6e,#7dd3fc); box-shadow: inset 0 0 0 1000px rgba(0, 80, 150, 0.4); }
+        .zone-4 { top: 700px; background-image: linear-gradient(#450a0a,#ef4444); box-shadow: inset 0 0 0 1000px rgba(100, 0, 0, 0.5); }
+        .zone-5 { top: 0px; height: 850px; background-image: linear-gradient(#111827,#475569); box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.7); }
 
         .zone-label {
             position: absolute; top: 50px; left: 30px; font-size: 2.5rem; font-weight: bold;
@@ -207,7 +207,7 @@
 
 <script>
     // 🔴 🔴 🔴 請確認此處與您部署的 GAS 網址一致 🔴 🔴 🔴
-    const API_URL = "https://script.google.com/macros/s/AKfycbwKUB2BPH1jD7ch2yenKSokuHq15ktPk1UfORI0RVNYVL6_oIBISNr27MX5Yng-7i-DqA/exec";
+    const API_URL = ""; // 已停用外部上傳與排行榜，成績只留在本機
 
     const TOTAL_LEVELS = 30;
     let state = { grade: 'mid', level: 1, items: { time: 2, shield: 2, key: 1 }, totalTime: 0, timer: null, inGame: false, shieldOn: false, usedQ: [] };
@@ -439,7 +439,7 @@
         }
     }
 
-    function submitScore() {
+    function submitScore() { alert('成績只留在這台裝置，不上傳姓名或分數。'); return;
         const n = document.getElementById('input-name').value.trim();
         if(!n) { alert("請輸入名字"); return; }
         
@@ -457,7 +457,7 @@
 
     function openRank() { document.getElementById('rank-modal').classList.add('active'); loadRank(state.grade); }
     
-    function loadRank(grade, btn) {
+    function loadRank(grade, btn) { const rl=document.getElementById('rank-list'); if(rl) rl.innerHTML='<div style="text-align:center;padding:20px;">排行榜已停用，成績只留在本機。</div>'; return;
         if(btn) { document.querySelectorAll('.rt-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
         const div = document.getElementById('rank-list'); div.innerHTML = '<div style="text-align:center;">載入中...</div>';
         

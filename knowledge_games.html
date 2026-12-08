@@ -144,7 +144,7 @@
 
 <script>
     // 🔴 GAS V6.5 網址 (請確認一致)
-    const API_URL = "https://script.google.com/macros/s/AKfycbwKUB2BPH1jD7ch2yenKSokuHq15ktPk1UfORI0RVNYVL6_oIBISNr27MX5Yng-7i-DqA/exec";
+    const API_URL = ""; // 已停用外部上傳與排行榜，成績只留在本機
 
     // === V38: 五重平行宇宙題庫 (Set A ~ E) ===
     // 每個等級至少 5 題，確保有足夠題目輪替
@@ -368,7 +368,7 @@
         document.getElementById('res-score').innerText = state.score;
     }
 
-    function submitScore() {
+    function submitScore() { alert('成績只留在這台裝置，不上傳姓名或分數。'); return;
         const n = document.getElementById('input-name').value.trim();
         if(!n) { alert("請輸入名字"); return; }
         
@@ -387,7 +387,7 @@
 
     function openRank() { document.getElementById('rank-modal').classList.add('active'); loadRank(state.grade || 'low'); }
     
-    function loadRank(grade, btn) {
+    function loadRank(grade, btn) { const rl=document.getElementById('rank-list'); if(rl) rl.innerHTML='<div style="text-align:center;padding:20px;">排行榜已停用，成績只留在本機。</div>'; return;
         if(btn) { document.querySelectorAll('.rt-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
         document.getElementById('rank-list').innerHTML = '<div style="text-align:center; padding:20px;">資料讀取中...</div>';
         
